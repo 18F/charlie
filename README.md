@@ -123,21 +123,23 @@ send 3 pictures if you don't ask for a specific number.)
 
 ##### Q-Expander bot
 
-Ever wonder what the Q\* initialisms are after everyone's names? Each letter describes where a person fits in the organization. Say `qex [q-initialism]` and get a detailed tree response back.
+Ever wonder what the org chart initialisms are after everyone's names? Each letter describes where a person fits in the organization. Say `qex [initialism]` (or `fex [initialism]`) and get a detailed tree response back. A trailing `-C` or `-D` marks a Contractor or Detailee, e.g. `qex fcbabba-c`.
 
-For example:
-`qex queaad`
+For example, these are equivalent:
+`qex fcbabba`
+`fex fcbabba`
 
 Response:
 
 ```
-QUEAAD
-|||||└──QUEAAD: Chumanjalaal Cohort
-||||└──QUEAA: Engineering
-|||└──QUEA: 18F Chapters
-||└──QUE: 18F
-|└──QU: Office of Clients & Markets
-└──Q: FAS (TTS)
+FCBABBA
+||||||└──FCBABBA: Branch A
+|||||└──FCBABB: Division 2
+||||└──FCBAB: Acq. Svc. Center 1
+|||└──FCBA: Ofc. of MAS
+||└──FCB: Ofc. of IDV Acq. Mgmt.
+|└──FC: Ofc. of Acq. Solutions Development
+└──F: Ofc. of the FAS Commissioner
 ```
 
 ##### US Code Bot

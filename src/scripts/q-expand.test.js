@@ -25,6 +25,7 @@ describe("q-expand", () => {
       Q: "Top level",
       QQ: "One depth",
       QQC: "Not a contractor",
+      QQD: "Not a detailee",
       QU: "One nest",
       QUE: "A second",
       QUEA: "Another level!",
@@ -42,7 +43,7 @@ describe("q-expand", () => {
   it("called with regex", () => {
     script(app);
     expect(app.message).toHaveBeenCalledWith(
-      /^qexp?\s+([a-z0-9-]{1,8}\*?)$/i,
+      /^(?:qexp?|fexp?)\s+([a-z0-9-]{1,8}\*?)$/i,
       expect.any(Function),
     );
   });
@@ -57,6 +58,37 @@ describe("q-expand", () => {
       },
       context: {
         matches: ["qex QUEAAD", "QUEAAD"],
+      },
+      say: jest.fn(),
+    };
+
+    await handler(message);
+
+    expect(message.say).toHaveBeenCalledWith({
+      icon_emoji: ":tts:",
+      username: "Q-Expander",
+      thread_ts: "thread id",
+      text:
+        "```QUEAAD\n" +
+        "|||||└──QUEAAD: Whee, way down!\n" +
+        "||||└──QUEAA: Keep going down\n" +
+        "|||└──QUEA: Another level!\n" +
+        "||└──QUE: A second\n" +
+        "|└──QU: One nest\n" +
+        "└──Q: Top level```",
+    });
+  });
+
+  it("responds as expected when triggered with fex/fexp", async () => {
+    script(app);
+    const handler = app.getHandler();
+
+    const message = {
+      message: {
+        thread_ts: "thread id",
+      },
+      context: {
+        matches: ["fexp QUEAAD", "QUEAAD"],
       },
       say: jest.fn(),
     };
@@ -130,6 +162,124 @@ describe("q-expand", () => {
         "```QQC-C\n" +
         "|||└──QQC-C: Contractor\n" +
         "||└──QQC: Not a contractor\n" +
+        "|└──QQ: One depth\n" +
+        "└──Q: Top level```",
+    });
+  });
+
+  it("responds as desired for -D endings (Detailee)", async () => {
+    script(app);
+    const handler = app.getHandler();
+
+    const message = {
+      message: {
+        thread_ts: "thread id",
+      },
+      context: {
+        matches: ["qex QQC-D", "QQC-D"],
+      },
+      say: jest.fn(),
+    };
+
+    await handler(message);
+
+    expect(message.say).toHaveBeenCalledWith({
+      icon_emoji: ":tts:",
+      username: "Q-Expander",
+      thread_ts: "thread id",
+      text:
+        "```QQC-D\n" +
+        "|||└──QQC-D: Detailee\n" +
+        "||└──QQC: Not a contractor\n" +
+        "|└──QQ: One depth\n" +
+        "└──Q: Top level```",
+    });
+  });
+
+  it("treats -C in the middle of an initialism as a literal character, not Contractor", async () => {
+    script(app);
+    const handler = app.getHandler();
+
+    const message = {
+      message: {
+        thread_ts: "thread id",
+      },
+      context: {
+        matches: ["qex QQC-DZ", "QQC-DZ"],
+      },
+      say: jest.fn(),
+    };
+
+    await handler(message);
+
+    expect(message.say).toHaveBeenCalledWith({
+      icon_emoji: ":tts:",
+      username: "Q-Expander",
+      thread_ts: "thread id",
+      text:
+        "```QQC-DZ\n" +
+        "|||||└──QQC-DZ: ???\n" +
+        "||||└──QQC-D: ???\n" +
+        "|||└──QQC-: ???\n" +
+        "||└──QQC: Not a contractor\n" +
+        "|└──QQ: One depth\n" +
+        "└──Q: Top level```",
+    });
+  });
+
+  it("treats a repeated C ending as a literal character, not Contractor", async () => {
+    script(app);
+    const handler = app.getHandler();
+
+    const message = {
+      message: {
+        thread_ts: "thread id",
+      },
+      context: {
+        matches: ["qex QQCC", "QQCC"],
+      },
+      say: jest.fn(),
+    };
+
+    await handler(message);
+
+    expect(message.say).toHaveBeenCalledWith({
+      icon_emoji: ":tts:",
+      username: "Q-Expander",
+      thread_ts: "thread id",
+      text:
+        "```QQCC\n" +
+        "|||└──QQCC: ???\n" +
+        "||└──QQC: Not a contractor\n" +
+        "|└──QQ: One depth\n" +
+        "└──Q: Top level```",
+    });
+  });
+
+  it("treats a repeated D ending as a literal character, not Detailee", async () => {
+    script(app);
+    const handler = app.getHandler();
+
+    const message = {
+      message: {
+        thread_ts: "thread id",
+      },
+      context: {
+        matches: ["qex QQDD", "QQDD"],
+      },
+      say: jest.fn(),
+    };
+
+    await handler(message);
+
+    expect(message.say).toHaveBeenCalledWith({
+      icon_emoji: ":tts:",
+      username: "Q-Expander",
+      thread_ts: "thread id",
+      text:
+        "```QQDD\n" +
+        "|||└──QQDD: ???\n" +
+        "||└──QQD: Not a detailee\n" +
         "|└──QQ: One depth\n" +
         "└──Q: Top level```",
     });

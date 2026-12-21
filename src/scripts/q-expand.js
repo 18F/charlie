@@ -1,5 +1,6 @@
 // Description:
-// Ask for a Q* TTS initialism to be fully expanded to its full glory
+// Ask for a GSA org chart initialism (formerly Q*, now F*) to be fully
+// expanded to its full glory
 //
 // pulls information from config/q-expand.csv in this repo
 // that csv file got its information from two Google Doc org charts
@@ -15,11 +16,14 @@
 //
 //
 // Commands:
-//    qex[p] INITIALISM
+//    qex[p]|fex[p] INITIALISM
 //
 //    examples:
-//    qexp QUEAAD
+//    fexp FUEAAD
 //    qex qq2
+//
+//    An initialism can end in -C (Contractor) or -D (Detailee) to look up
+//    a synthetic entry representing that kind of non-employee, e.g. qex qq2-c
 
 const { parse } = require("csv-parse");
 const fs = require("fs");
@@ -43,22 +47,37 @@ function getCsvData() {
 }
 
 function getCodeLine(code, csvData) {
+  // If this is a contractor or detailee code, replace the lowercase
+  // c/d marker with -C/-D again
+  const isContractor = code.endsWith("c");
+  const isDetailee = code.endsWith("d");
+
+  let description = csvData[code] ?? "???";
+  if (isContractor) {
+    description = "Contractor";
+  } else if (isDetailee) {
+    description = "Detailee";
+  }
+
   return [
     "|".repeat(code.length - 1),
     "└──",
-    // If this is a contractor code, replace the lowercase c with -C again
-    code.endsWith("c") ? `${code.slice(0, code.length - 1)}-C` : code,
+    isContractor || isDetailee
+      ? `${code.slice(0, code.length - 1)}${isContractor ? "-C" : "-D"}`
+      : code,
     ": ",
-    code.endsWith("c") ? "Contractor" : (csvData[code] ?? "???"),
+    description,
   ].join("");
 }
 
 function qExpander(expandThis, csvData) {
-  // change -C to c, if it exists
-  // lowercase c to disambiguate from other C endings not related to contractor
+  // change -C/-D to c/d, if either exists
+  // lowercase c/d to disambiguate from other C/D endings not related to
+  // contractor/detailee status
   const initialism = expandThis
     .toUpperCase()
     .replace(/-C$/, "c")
+    .replace(/-D$/, "d")
     .replace(/\*$/, "");
 
   const fullResponse = [expandThis.toUpperCase()];
@@ -120,7 +139,7 @@ module.exports = (app) => {
 
   const csvData = module.exports.getCsvData();
   app.message(
-    /^qexp?\s+([a-z0-9-]{1,8}\*?)$/i,
+    /^(?:qexp?|fexp?)\s+([a-z0-9-]{1,8}\*?)$/i,
     async ({ message: { thread_ts: thread }, context, say }) => {
       incrementStats("qex expander");
 
