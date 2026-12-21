@@ -125,8 +125,9 @@ send 3 pictures if you don't ask for a specific number.)
 
 Ever wonder what the org chart initialisms are after everyone's names? Each letter describes where a person fits in the organization. Say `qex [initialism]` (or `fex [initialism]`) and get a detailed tree response back. A trailing `-C` or `-D` marks a Contractor or Detailee, e.g. `qex fcbabba-c`.
 
-For example:
+For example, these are equivalent:
 `qex fcbabba`
+`fex fcbabba`
 
 Response:
 
