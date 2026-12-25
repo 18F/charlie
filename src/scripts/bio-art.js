@@ -32,7 +32,7 @@ const get = (url) =>
 const getJSON = (url) => get(url).then((r) => r.json());
 
 const getPermittedOntologyIDs = () =>
-  // The list of ontologu IDs is unlikely to change very often, so cache it
+  // The list of ontology IDs is unlikely to change very often, so cache it
   // for an hour.
   cache("bio-art ontology id", 60, async () => {
     const allOntologies = await getJSON(
@@ -80,7 +80,7 @@ const getEntities = async (ontologyIds) =>
 
     // If the number of entities we've received is less than the total number of
     // entities that match our search, run the search again but add the "start"
-    // query paramemter so we get the next batch. Repeat until we have all of
+    // query parameter so we get the next batch. Repeat until we have all of
     // the responsive entities.
     while (entities.length < found) {
       url.searchParams.set("start", entities.length);
@@ -101,7 +101,7 @@ const getRandomEntity = async () => {
   const entity = sample(entities);
 
   // An entity can have multiple variations, each with multiple files. We'll
-  // just grab the first variant. For a given varient, the list of files is a
+  // just grab the first variant. For a given variant, the list of files is a
   // string of the form:
   //
   //    FORMAT:id|FORMAT:id,id,id|FORMAT:id
