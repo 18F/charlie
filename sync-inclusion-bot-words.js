@@ -73,7 +73,7 @@ const getTriggerIgnoreMap = (currentConfig) => {
 };
 
 const main = async () => {
-  // Load the current config yaml and prase it into Javascript
+  // Load the current config yaml and parse it into Javascript
   const currentYamlStr = await fs.readFile("src/scripts/inclusion-bot.yaml", {
     encoding: "utf-8",
   });

@@ -119,7 +119,7 @@ function qExpander(expandThis, csvData) {
       fullResponse.push(getCodeLine(initialism.slice(0, substr), csvData));
     }
   } else {
-    // work backwards from full initialism back on char at a time
+    // work backwards from full initialism back one char at a time
     for (let substr = initialism.length; substr >= 1; substr -= 1) {
       const thisOne = initialism.slice(0, substr);
       fullResponse.push(getCodeLine(thisOne, csvData));

@@ -82,7 +82,7 @@ const responseFrom =
   async ({ event: { thread_ts: thread }, message: { text }, say }) => {
     incrementStats(
       `random response: ${
-        botName ?? `unnamed bot [trigger: ${config.tragger}`
+        botName ?? `unnamed bot [trigger: ${config.trigger}]`
       }`,
     );
 

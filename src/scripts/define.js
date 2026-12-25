@@ -1,7 +1,7 @@
 // Description:
 //   Ask for an explanation of an abbreviation/jargon
 //
-// Depdeendencies:
+// Dependencies:
 //   "js-yaml": "3.4.1"
 //
 // Commands:
